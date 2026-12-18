@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BasvuruTakip.Data/BasvuruTakip.Data.csproj" />
+  <Project Path="BasvuruTakip.Services/BasvuruTakip.Services.csproj" />
+  <Project Path="BasvuruTakip.WinForms/BasvuruTakip.WinForms.csproj" />
+</Solution>
