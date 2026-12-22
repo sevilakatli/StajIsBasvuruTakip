@@ -4,45 +4,24 @@ namespace BasvuruTakip.Services;
 
 public interface IBasvuruServisi
 {
-    void Ekle(BasvuruKaydi basvuru);
-    IReadOnlyList<BasvuruKaydi> Listele();
-    void DurumGuncelle(int basvuruId, BasvuruDurumu yeniDurum);
-    Dictionary<BasvuruDurumu, int> DurumDagilimi();
+    void Ekle(StajBasvurusu basvuru);
+    List<StajBasvurusu> Listele();
 }
 
-public sealed class BasvuruServisi : IBasvuruServisi
+public class BasvuruServisi : IBasvuruServisi
 {
-    private readonly List<BasvuruKaydi> _kayitlar = [];
-    private int _sonId = 1;
-
-    public void Ekle(BasvuruKaydi basvuru)
+    public void Ekle(StajBasvurusu basvuru)
     {
-        ArgumentNullException.ThrowIfNull(basvuru);
-        if (string.IsNullOrWhiteSpace(basvuru.Pozisyon))
-            throw new ArgumentException("Pozisyon alanı boş bırakılamaz.", nameof(basvuru));
-
-        basvuru.Id = _sonId++;
-        _kayitlar.Add(basvuru);
+        using var db = new BasvuruDbContext();
+        db.Database.EnsureCreated();
+        db.Basvurular.Add(basvuru);
+        db.SaveChanges();
     }
 
-    public IReadOnlyList<BasvuruKaydi> Listele() => _kayitlar.AsReadOnly();
-
-    public void DurumGuncelle(int basvuruId, BasvuruDurumu yeniDurum)
+    public List<StajBasvurusu> Listele()
     {
-        var kayit = _kayitlar.FirstOrDefault(x => x.Id == basvuruId)
-            ?? throw new KeyNotFoundException("Başvuru kaydı bulunamadı.");
-
-        kayit.DurumGuncelle(yeniDurum);
-    }
-
-    public Dictionary<BasvuruDurumu, int> DurumDagilimi()
-    {
-        var sonuc = Enum.GetValues<BasvuruDurumu>()
-            .ToDictionary(d => d, _ => 0);
-
-        foreach (var kayit in _kayitlar)
-            sonuc[kayit.Durum]++;
-
-        return sonuc;
+        using var db = new BasvuruDbContext();
+        db.Database.EnsureCreated();
+        return db.Basvurular.OrderByDescending(x => x.Id).ToList();
     }
 }

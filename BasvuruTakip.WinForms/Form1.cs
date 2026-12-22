@@ -12,10 +12,30 @@ public partial class Form1 : Form
         InitializeComponent();
         NightInkGoldTheme.ApplyToForm(this);
 
-        _basvuruServisi.Ekle(new StajBasvurusu
+        using var db = new BasvuruDbContext();
+        db.Database.EnsureCreated();
+
+        var firma = db.Firmalar.FirstOrDefault();
+        if (firma is null)
         {
-            Pozisyon = "Yazılım Geliştirme Stajyeri",
-            ZorunluIsGunu = 20
-        });
+            firma = new Firma
+            {
+                Ad = "Örnek Teknoloji A.Ş.",
+                Sektor = "Yazılım",
+                Sehir = "Elazığ"
+            };
+            db.Firmalar.Add(firma);
+            db.SaveChanges();
+        }
+
+        if (!db.Basvurular.Any())
+        {
+            _basvuruServisi.Ekle(new StajBasvurusu
+            {
+                FirmaId = firma.Id,
+                Pozisyon = "Yazılım Geliştirme Stajyeri",
+                ZorunluIsGunu = 20
+            });
+        }
     }
 }
