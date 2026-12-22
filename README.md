@@ -1,17 +1,17 @@
 ﻿# Staj ve İş Başvuru Takip Sistemi
 
-Nesne Tabanlı Programlama (2. Sınıf) dönem projesi kapsamında geliştirilen C# Windows Forms uygulaması.
+Nesne Tabanlı Programlama (2. Sınıf) dönem projesi kapsamında geliştirilen C# Windows Forms (.NET 10) uygulaması.
 
 ## Mimari ve Projeler
-- BasvuruTakip.Data: Temel varlıklar, kalıtım hiyerarşisi (BasvuruKaydi, StajBasvurusu, IsBasvurusu) ve durum geçiş kuralları.
-- BasvuruTakip.Services: Başvuru iş kuralları (BasvuruServisi) ve yapay zeka analiz servisi (GeminiAiAnalizServisi).
-- BasvuruTakip.WinForms: Gece Mürekkebi & Altın teması ve DevExpress arayüz katmanı.
+- **BasvuruTakip.Data:** Varlık sınıfları (`Firma`, `BasvuruKaydi`, `StajBasvurusu`, `IsBasvurusu`) ve SQLite için `BasvuruDbContext`.
+- **BasvuruTakip.Services:** Başvuru işlemleri ve `AiAnalizServisi` (Gemini API entegrasyonu + yerel yedek analiz, Markdown temizliği).
+- **BasvuruTakip.WinForms:** `Form1` üzerinde CRUD arayüzü (Ekle, Güncelle, Sil), firma seçimi, `DataGridView` listeleme, AI analiz paneli ve `NightInkGoldTheme`.
 
 ## Güvenlik ve Ortam Değişkenleri
-- API anahtarları ve bağlantı dizeleri repoya eklenmez (.gitignore ile korunur).
-- Yapay zeka özelliği için GEMINI_API_KEY ortam değişkeni tanımlanır.
+- API anahtarları, veritabanı dosyaları (`basvurular.db`) ve `bin/`/`obj/` klasörleri `.gitignore` ile repoya eklenmez.
+- Canlı yapay zeka analizi için `GEMINI_API_KEY` ortam değişkeni tanımlanır; tanımlı değilse yerel özet üretilir.
 
-## Kurulum ve Çalıştırma (Salı Adımları)
-1. Visual Studio 2026 ve DevExpress bileşenlerinin kurulu olduğundan emin olun.
-2. Seçilen veritabanı (Access hariç) ve EF Core paketlerini yükleyin.
-3. StajIsBasvuruTakip.sln çözümünü derleyip BasvuruTakip.WinForms projesini çalıştırın.
+## Kurulum ve Çalıştırma
+1. .NET 10 SDK ve Visual Studio 2026'nın kurulu olduğundan emin olun.
+2. `StajIsBasvuruTakip.sln` çözümünü açıp derleyin (`Ctrl+Shift+B`).
+3. `BasvuruTakip.WinForms` projesini çalıştırın (`F5`). İlk açılışta `%LocalApplicationData%\StajIsBasvuruTakip\basvurular.db` otomatik oluşturulur.
