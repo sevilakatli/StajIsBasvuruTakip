@@ -91,7 +91,13 @@ public class AiAnalizServisi
                 metinler.Add(textProp.GetString() ?? string.Empty);
         }
 
-        var sonuc = string.Join(Environment.NewLine, metinler).Trim();
+        var sonuc = string.Join(Environment.NewLine, metinler)
+            .Replace("**", string.Empty)
+            .Replace("###", string.Empty)
+            .Replace("* ", "• ")
+            .Replace("*", string.Empty)
+            .Trim();
+
         return string.IsNullOrWhiteSpace(sonuc) ? "Boş yanıt döndü." : sonuc;
     }
 
