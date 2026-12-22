@@ -1,21 +1,18 @@
-﻿using BasvuruTakip.Data;
-using BasvuruTakip.Services;
+﻿using System.Drawing;
+using System.Windows.Forms;
 
 namespace BasvuruTakip.WinForms;
 
-public partial class Form1 : Form
+public static class NightInkGoldTheme
 {
-    private readonly IBasvuruServisi _basvuruServisi = new BasvuruServisi();
+    public static readonly Color Background = ColorTranslator.FromHtml("#141619");
+    public static readonly Color Surface = ColorTranslator.FromHtml("#1D2026");
+    public static readonly Color InkPrimary = ColorTranslator.FromHtml("#ECEAE4");
+    public static readonly Color AccentGold = ColorTranslator.FromHtml("#D9A441");
 
-    public Form1()
+    public static void ApplyToForm(Form form)
     {
-        InitializeComponent();
-        NightInkGoldTheme.ApplyToForm(this);
-
-        _basvuruServisi.Ekle(new StajBasvurusu
-        {
-            Pozisyon = "Yazılım Geliştirme Stajyeri",
-            ZorunluIsGunu = 20
-        });
+        form.BackColor = Background;
+        form.ForeColor = InkPrimary;
     }
 }
