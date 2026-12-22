@@ -12,6 +12,12 @@ public partial class Form1 : Form
         InitializeComponent();
         NightInkGoldTheme.ApplyToForm(this);
 
+        SeedBaslangicVerileri();
+        Listele();
+    }
+
+    private void SeedBaslangicVerileri()
+    {
         using var db = new BasvuruDbContext();
         db.Database.EnsureCreated();
 
@@ -37,5 +43,14 @@ public partial class Form1 : Form
                 ZorunluIsGunu = 20
             });
         }
+    }
+
+    private void Listele()
+    {
+        var kayitlar = _basvuruServisi.Listele();
+
+        // Tasarımda DataGridView varsa bağlamak için (adını kendi kontrolüne göre uyarla):
+        // dgvBasvurular.DataSource = kayitlar;
+        _ = kayitlar;
     }
 }
