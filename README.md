@@ -1,17 +1,36 @@
 ﻿# Staj ve İş Başvuru Takip Sistemi
 
-Nesne Tabanlı Programlama (2. Sınıf) dönem projesi kapsamında geliştirilen C# Windows Forms (.NET 10) uygulaması.
+Katmanlı C# Windows Forms (.NET 10) masaüstü uygulaması; staj ve iş başvurularını firma, pozisyon, durum, tarih ve staj günü bazında takip eder.
 
-## Mimari ve Projeler
-- **BasvuruTakip.Data:** Varlık sınıfları (`Firma`, `BasvuruKaydi`, `StajBasvurusu`, `IsBasvurusu`) ve SQLite için `BasvuruDbContext`.
-- **BasvuruTakip.Services:** Başvuru işlemleri ve `AiAnalizServisi` (Gemini API entegrasyonu + yerel yedek analiz, Markdown temizliği).
-- **BasvuruTakip.WinForms:** `Form1` üzerinde CRUD arayüzü (Ekle, Güncelle, Sil), firma seçimi, `DataGridView` listeleme, AI analiz paneli ve `NightInkGoldTheme`.
+## Geliştiren ve Depo
+- **Geliştiren:** 260541115 - Nesibe Sevil AKATLI
+- **Ders:** YMH219 – Nesne Tabanlı Programlama
+- **GitHub:** https://github.com/sevilakatli/StajIsBasvuruTakip
+- **Teslim Raporu:** `rapor.pdf`
 
-## Güvenlik ve Ortam Değişkenleri
-- API anahtarları, veritabanı dosyaları (`basvurular.db`) ve `bin/`/`obj/` klasörleri `.gitignore` ile repoya eklenmez.
-- Canlı yapay zeka analizi için `GEMINI_API_KEY` ortam değişkeni tanımlanır; tanımlı değilse yerel özet üretilir.
+## Katmanlı Mimari
+- `BasvuruTakip.Data`: Entity Framework Core ve SQLite veri erişimi, TPH kalıtım eşlemesi ve başlangıç verileri (seed).
+- `BasvuruTakip.Services`: Başvuru iş kuralları ve Gemini API / yerel yedek (fallback) analiz servisi.
+- `BasvuruTakip.WinForms`: Ana ekran (`Form1`), CRUD işlemleri, listeleme ve koyu/altın arayüz teması.
+- `StajIsBasvuruTakip.slnx`: Çözüm dosyası.
 
-## Kurulum ve Çalıştırma
-1. .NET 10 SDK ve Visual Studio 2026'nın kurulu olduğundan emin olun.
-2. `StajIsBasvuruTakip.sln` çözümünü açıp derleyin (`Ctrl+Shift+B`).
-3. `BasvuruTakip.WinForms` projesini çalıştırın (`F5`). İlk açılışta `%LocalApplicationData%\StajIsBasvuruTakip\basvurular.db` otomatik oluşturulur.
+## Kullanılan Teknolojiler
+- **Dil / Platform:** C# (.NET 10), Windows Forms
+- **Arayüz Bileşenleri:** DevExpress WinForms (kontroller ve tema desteği)
+- **Veri Katmanı:** Entity Framework Core, SQLite
+- **Analiz:** Gemini API (API anahtarı yoksa çökmeden yerel yedek mesaja düşer)
+- **Sürüm Kontrolü:** Git / GitHub
+
+## Veritabanı Tasarımı (ER / TPH)
+- **Firma (1:N):** `Id`, `Ad`, `Sektor`, `Sehir`
+- **BasvuruKaydi (TPH Temel):** `Id`, `FirmaId` (FK), `Pozisyon`, `Durum`, `BasvuruTarihi`, `Discriminator`
+- **StajBasvurusu (TPH Alt Tür):** `ZorunluIsGunu`
+- **IsBasvurusu (TPH Alt Tür):** İş başvurusuna özgü kayıt ayrımı
+
+## Kurulum ve Doğrulama
+1. Çözümü Visual Studio / `.NET 10` ile derleyin ve çalıştırın.
+2. İlk açılışta `LocalAppData` altında `basvurular` (SQLite) veritabanı ile `basvurular.db-wal` / `basvurular.db-shm` dosyalarının oluştuğunu doğrulayın.
+3. API anahtarlarını kaynak koda yazmayın; gizli dosyalar `.gitignore` ile korunur.
+
+## Ekran Görüntüleri
+- Ana ekran (`Form1`) ve `LocalAppData` veritabanı doğrulama görselleri `rapor.pdf` içinde yer alır.
