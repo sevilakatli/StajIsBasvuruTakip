@@ -111,11 +111,13 @@ public partial class Form1 : Form
         using var db = new BasvuruDbContext();
         db.Database.EnsureCreated();
 
-        var firma = db.Firmalar.FirstOrDefault();
+        var firma = db.Firmalar.FirstOrDefault(f => f.Ad == "Örnek Teknoloji A.Ş.")
+                    ?? db.Firmalar.FirstOrDefault();
+
         if (firma is null)
         {
             firma = new Firma { Ad = "Örnek Teknoloji A.Ş.", Sektor = "Yazılım", Sehir = "Elazığ" };
-            db.Add(firma);
+            db.Firmalar.Add(firma);
             db.SaveChanges();
         }
 
@@ -127,7 +129,7 @@ public partial class Form1 : Form
                 Pozisyon = "Yazılım Geliştirme Stajyeri",
                 ZorunluIsGunu = 20
             };
-            db.Add(staj);
+            db.Basvurular.Add(staj);
             db.SaveChanges();
         }
     }
@@ -145,9 +147,11 @@ public partial class Form1 : Form
     {
         using var db = new BasvuruDbContext();
         var kayitlar = db.Basvurular
-            .Include(b => b.Firma)
-            .OrderByDescending(b => b.Id)
-            .ToList();
+    .Include(b => b.Firma)
+    .OrderByDescending(b => b.Id)
+    .AsEnumerable()
+    .Where(b => b is StajBasvurusu || b is IsBasvurusu)
+    .ToList();
 
         var liste = kayitlar.Select(b =>
         {
@@ -204,7 +208,7 @@ public partial class Form1 : Form
                 FirmaId = firmaId,
                 Pozisyon = _txtPozisyon.Text.Trim()
             };
-            db.Add(isKaydi);
+            db.Basvurular.Add(isKaydi);
         }
         else
         {
@@ -214,7 +218,7 @@ public partial class Form1 : Form
                 Pozisyon = _txtPozisyon.Text.Trim(),
                 ZorunluIsGunu = (int)_numGun.Value
             };
-            db.Add(stajKaydi);
+            db.Basvurular.Add(stajKaydi);
         }
 
         db.SaveChanges();

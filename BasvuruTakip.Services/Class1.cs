@@ -22,6 +22,9 @@ public class BasvuruServisi : IBasvuruServisi
     {
         using var db = new BasvuruDbContext();
         db.Database.EnsureCreated();
-        return db.Basvurular.OrderByDescending(x => x.Id).ToList();
+        return db.Basvurular
+            .OfType<StajBasvurusu>()
+            .OrderByDescending(x => x.Id)
+            .ToList();
     }
 }

@@ -8,26 +8,28 @@ public class BasvuruDbContext : DbContext
 
     public BasvuruDbContext()
     {
-        var folder = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "StajIsBasvuruTakip");
-        Directory.CreateDirectory(folder);
-        DbPath = Path.Combine(folder, "basvurular.db");
+        DbPath = OlusturDbYolu();
     }
 
     public BasvuruDbContext(DbContextOptions<BasvuruDbContext> options)
         : base(options)
     {
+        DbPath = OlusturDbYolu();
+    }
+
+    private static string OlusturDbYolu()
+    {
         var folder = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "StajIsBasvuruTakip");
         Directory.CreateDirectory(folder);
-        DbPath = Path.Combine(folder, "basvurular.db");
+        return Path.Combine(folder, "basvurular_sunum.db");
     }
 
     public DbSet<Firma> Firmalar => Set<Firma>();
     public DbSet<BasvuruKaydi> BasvuruKayitlari => Set<BasvuruKaydi>();
-    public DbSet<StajBasvurusu> Basvurular => Set<StajBasvurusu>();
+    public DbSet<StajBasvurusu> StajBasvurulari => Set<StajBasvurusu>();
+    public DbSet<BasvuruKaydi> Basvurular => Set<BasvuruKaydi>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -48,6 +50,11 @@ public class BasvuruDbContext : DbContext
         modelBuilder.Entity<BasvuruKaydi>(entity =>
         {
             entity.HasKey(e => e.Id);
+            entity.HasDiscriminator<string>("Discriminator")
+                .HasValue<BasvuruKaydi>("BasvuruKaydi")
+                .HasValue<StajBasvurusu>("StajBasvurusu")
+                .HasValue<IsBasvurusu>("IsBasvurusu");
+
             entity.HasOne(e => e.Firma)
                 .WithMany(f => f.Basvurular)
                 .HasForeignKey(e => e.FirmaId)
