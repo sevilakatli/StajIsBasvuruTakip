@@ -1,4 +1,4 @@
-﻿# Staj ve İş Başvuru Takip Sistemi
+# Staj ve İş Başvuru Takip Sistemi
 
 Katmanlı C# Windows Forms (.NET 10) masaüstü uygulaması; staj ve iş başvurularını firma, pozisyon, durum, tarih ve staj günü bazında takip eder.
 
@@ -33,4 +33,7 @@ Katmanlı C# Windows Forms (.NET 10) masaüstü uygulaması; staj ve iş başvur
 3. API anahtarlarını kaynak koda yazmayın; gizli dosyalar `.gitignore` ile korunur.
 
 ## Ekran Görüntüleri
-- Ana ekran (`Form1`) ve `LocalAppData` veritabanı doğrulama görselleri `rapor.pdf` içinde yer alır.
+- **Ana Uygulama Ekranı (`Form1`):**
+  ![Uygulama Ekranı](proje1.png)
+- **Veritabanı / `LocalAppData` Doğrulama:**
+  ![Veritabanı Dosyaları](proje2.png)
